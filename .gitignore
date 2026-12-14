@@ -1,0 +1,9 @@
+node_modules
+
+# copias de la base (llevan emails y contraseñas cifradas)
+backups/
+
+# El servidor y los scripts de la demo no se publican: se quedan solo en local
+Server/
+package.json
+package-lock.json

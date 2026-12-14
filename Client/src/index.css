@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* Design system "Cielo estrellado": cada --color-x crea clases como bg-x, text-x, border-x */
+@theme {
+  --font-display: "Cinzel", serif;                   /* títulos de página */
+  --font-serif: "Cormorant Garamond", serif;         /* títulos de libros */
+  --font-quote: "Lora", serif;                       /* citas y campos: recta y de letra alta, se lee mejor */
+  --font-sans: "Nunito Sans", system-ui, sans-serif; /* texto */
+  --text-xs: 0.8125rem; /* 13px en vez de 12: la letra pequeña se lee mejor */
+
+  --color-night: #060a22;     /* fondo */
+  --color-dusk: #0d1340;      /* paneles */
+  --color-dusk-2: #161d55;    /* campos y elementos encima de un panel */
+  --color-line: #2c3787;      /* bordes */
+  --color-starlight: #ece8ff; /* texto principal */
+  --color-mist: #a9b0e8;      /* texto secundario */
+  --color-nebula: #8b7cff;    /* violeta: acentos */
+  --color-aurora: #9fe6ff;    /* cian: brillo, enlaces */
+  --color-moon: #ffd77a;      /* dorado de luna: títulos y botón principal */
+  --color-rose: #f3a6d8;
+
+  --animate-twinkle: twinkle 6s ease-in-out infinite alternate;
+  @keyframes twinkle {
+    from { opacity: 0.45; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-night font-sans text-starlight antialiased;
+    /* Nebulosas: manchas de color difuminadas fijas detrás de todo */
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, rgb(139 124 255 / 0.22), transparent 60%),
+      radial-gradient(50rem 35rem at -10% 30%, rgb(159 230 255 / 0.10), transparent 60%),
+      radial-gradient(40rem 30rem at 60% 110%, rgb(243 166 216 / 0.10), transparent 60%);
+    background-attachment: fixed;
+  }
+  /* Dos capas de estrellas (puntos repetidos) que titilan a ritmos distintos */
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+      radial-gradient(1px 1px at 120px 80px, #cfd8ff, transparent),
+      radial-gradient(1.5px 1.5px at 200px 160px, #fff, transparent),
+      radial-gradient(1px 1px at 300px 40px, #ffe9b0, transparent),
+      radial-gradient(1px 1px at 380px 220px, #fff, transparent);
+    background-size: 420px 260px;
+    @apply animate-twinkle;
+  }
+  body::after {
+    background-size: 560px 380px;
+    background-position: 130px 90px;
+    animation-delay: -3s;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-wide text-moon;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-aurora;
+  }
+  /* Desplegables con estilo propio (CSS "customizable select"). El navegador sigue
+     encargándose del teclado y la accesibilidad. shortcut: solo Chrome/Edge 135+; Firefox y Safari
+     muestran el desplegable de siempre hasta que lo soporten */
+  @supports (appearance: base-select) {
+    select, ::picker(select) {
+      appearance: base-select;
+    }
+    select {
+      @apply flex cursor-pointer items-center justify-between gap-3;
+    }
+    select::picker-icon {
+      @apply text-aurora transition-transform duration-200;
+    }
+    select:open::picker-icon {
+      rotate: 180deg;
+    }
+    ::picker(select) {
+      @apply mt-2 max-h-96 rounded-2xl border border-line bg-dusk/95 p-1.5 text-starlight backdrop-blur-xl;
+      /* ::-webkit-scrollbar no llega a la lista del desplegable: aquí va la barra estándar */
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-nebula) transparent;
+      box-shadow: 0 18px 40px rgb(0 0 0 / 0.5), 0 0 30px rgb(139 124 255 / 0.25);
+    }
+    option {
+      @apply flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-mist transition-colors;
+    }
+    option:hover, option:focus-visible {
+      @apply bg-nebula/25 text-starlight outline-none;
+    }
+    option:checked {
+      @apply font-semibold text-moon;
+    }
+    option::checkmark {
+      content: "✦";
+      @apply text-moon;
+    }
+    option:disabled {
+      @apply cursor-default text-mist/50 italic;
+    }
+  }
+  /* Barras de desplazamiento finas (página, desplegables, modales): carril transparente y
+     "cola de cometa" de violeta a cian que brilla al pasar el ratón */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent; /* con background-clip, el borde transparente adelgaza la barra */
+    border-radius: 9999px;
+    background: linear-gradient(var(--color-nebula), var(--color-aurora)) padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+    box-shadow: 0 0 10px var(--color-aurora);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  /* Firefox no tiene ::-webkit-scrollbar: allí, barra fina con los mismos colores */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-nebula) transparent;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation: none !important; transition: none !important; }
+  }
+}
+
+/* Brillo dorado que da la vuelta al borde de una tarjeta al pasar el ratón (card-glow) */
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes glow-spin {
+  to { --glow-angle: 360deg; }
+}
+/* Estrella fugaz: cruza el cielo en el primer 4 % de la animación y el resto del tiempo no se ve */
+@keyframes shooting-star {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-24deg); }
+  1% { opacity: 1; }
+  4% { opacity: 0; transform: translate(-55vw, 24vw) rotate(-24deg); }
+  100% { opacity: 0; transform: translate(-55vw, 24vw) rotate(-24deg); }
+}
+
+/* Clases propias para no repetir la misma lista larga de utilidades */
+@utility card-glow {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--glow-angle), transparent 0 65%, rgb(255 215 122 / 0.9) 85%, transparent 100%);
+    /* Solo se pinta el borde de 1px: el centro se recorta */
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  &:hover::before, &:focus-within::before {
+    opacity: 1;
+    animation: glow-spin 3s linear infinite;
+  }
+}
+/* Fila que se desliza de lado (menús en el móvil): el borde derecho se desvanece para que se note que hay más */
+@utility scroll-fade {
+  mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+}
+@utility glass {
+  @apply border border-line/70 bg-dusk;
+}
+/* Tarjeta "hombros redondos": esquinas de arriba muy redondeadas, de abajo casi rectas, y un brillo violeta que cae desde arriba */
+@utility card {
+  @apply rounded-t-[28px] rounded-b-lg border border-line/80 bg-dusk/40 transition;
+  background-image: radial-gradient(circle at 50% 0%, rgb(139 124 255 / 0.22), transparent 60%);
+}
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2 font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-moon text-night shadow-[0_0_20px_rgb(255_215_122/0.35)] hover:shadow-[0_0_28px_rgb(255_215_122/0.6)];
+}
+@utility btn-ghost {
+  @apply btn border border-line text-mist hover:border-aurora hover:text-aurora;
+}
+@utility btn-danger {
+  @apply btn bg-rose-500/90 text-white hover:bg-rose-500;
+}
+/* Línea de luz: sin caja, solo una línea debajo y la letra de libro.
+   Al escribir, la línea se vuelve dorada y deja un brillo suave, como un rayo de luna. */
+@utility field {
+  @apply w-full rounded-none border-0 border-b border-mist/55 bg-transparent px-0.5 py-2 font-quote text-base text-starlight transition placeholder:text-mist/80;
+  /* En desplegables y textos largos se lee mejor la letra normal */
+  &:is(select, textarea, [type='file']) {
+    @apply font-sans text-base;
+  }
+  &:hover {
+    @apply border-nebula;
+  }
+  &:focus,
+  &:focus-visible {
+    @apply border-moon shadow-[0_10px_12px_-12px_rgb(255_215_122/0.9)] outline-none;
+  }
+}
+@utility label {
+  @apply mb-1 block text-sm font-semibold text-mist;
+}
