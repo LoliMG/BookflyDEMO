@@ -68,7 +68,7 @@ function Conversation({ otherId, person, onSent }) {
           const mine = m.sender_id === user.id;
           return (
             <li key={m.id} className={`group flex flex-col ${mine ? 'items-end' : 'items-start'}`}>
-              <RichText text={m.body} images={m.images} className={`max-w-[80%] rounded-2xl px-4 py-2 ${mine ? 'bg-nebula/40' : 'bg-dusk-2'}`} />
+              <RichText text={m.body} images={m.images} className={`max-w-[80%] rounded-2xl px-4 py-2 border ${mine ? 'border-nebula/70 bg-nebula/45' : 'border-mist/25 bg-line'}`} />
               <span className="mt-1 flex gap-2 text-xs text-mist">
                 {time(m.created_at)}{mine && m.read_at && ' · leído'}
                 {!mine && <ReportButton kind="message" targetId={m.id} icon className="rounded-full px-1.5 py-0.5 text-base leading-none transition hover:bg-rose/15 pointer-fine:opacity-0 group-hover:opacity-100 focus:opacity-100" />}
