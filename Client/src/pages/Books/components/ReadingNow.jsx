@@ -8,7 +8,7 @@ export function ReadingNow({ books }) {
   return (
     <section aria-labelledby="leyendo-ahora" className="mb-8">
       <h2 id="leyendo-ahora" className="mb-3 text-xl">Leyendo ahora</h2>
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {books.map((book) => (
           <li key={book.id}>
             <Link to={`/books/${book.id}`} className="group card flex items-center gap-4 p-4 pt-5 hover:border-aurora/60">
