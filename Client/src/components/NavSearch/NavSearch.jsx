@@ -61,11 +61,11 @@ export function NavSearch() {
         onFocus={loadCatalog}
         placeholder="Libros o lectores…"
         aria-label="Buscar libros o perfiles"
-        className="rounded-full border border-line/70 bg-dusk/70 px-4 py-1.5 text-sm text-starlight placeholder:text-mist/80 transition focus:border-aurora/70 focus:outline-none max-md:w-full md:w-52 md:focus:w-72"
+        className="rounded-full border border-line/70 bg-dusk/70 px-4 py-1.5 text-sm text-starlight placeholder:text-mist/80 transition focus:border-aurora/70 focus:outline-none max-lg:w-full lg:w-52 xl:focus:w-72"
       />
       {showList && (
         // Al elegir un resultado se cierra
-        <div onClick={(e) => e.target.closest('a') && setOpen(false)} className="z-30 mt-2 overflow-hidden max-md:static md:absolute md:right-0 md:w-80 rounded-2xl border border-line/70 bg-dusk/95 p-2 shadow-2xl shadow-night backdrop-blur-lg">
+        <div onClick={(e) => e.target.closest('a') && setOpen(false)} className="z-30 mt-2 overflow-hidden max-lg:static lg:absolute lg:right-0 lg:w-80 rounded-2xl border border-line/70 bg-dusk/95 p-2 shadow-2xl shadow-night backdrop-blur-lg">
           {books.length > 0 && (
             <Group title="Libros">
               {books.map((b) => (

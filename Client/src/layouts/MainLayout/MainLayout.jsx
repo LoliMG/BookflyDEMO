@@ -44,8 +44,8 @@ export function MainLayout() {
 
   return (
     // min-h-dvh + flex-1 en main: en páginas cortas el pie queda abajo del todo
-    // max-md:pb-16: hueco para la barra inferior del móvil
-    <div className="flex min-h-dvh flex-col max-md:pb-16">
+    // max-lg:pb-16: hueco para la barra inferior de móvil y tablet
+    <div className="flex min-h-dvh flex-col max-lg:pb-16">
       {/* Estrella fugaz: cruza el cielo cada 14 s (con «reducir movimiento» no se anima y no se ve) */}
       <span aria-hidden="true" className="pointer-events-none fixed top-[12vh] right-[8vw] -z-10 h-px w-28 animate-[shooting-star_14s_ease-out_infinite] rounded-full bg-gradient-to-l from-transparent via-starlight/70 to-white opacity-0 [animation-delay:4s]" />
       <TopNav />

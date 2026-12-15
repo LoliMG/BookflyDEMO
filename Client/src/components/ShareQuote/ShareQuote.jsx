@@ -27,7 +27,7 @@ export function ShareQuote({ quote, className = '' }) {
       <span aria-hidden="true">↗</span>
     </button>
     {/* Aviso abajo de la pantalla; visible: se ve aunque el botón esté en un menú que ya se cerró */}
-    <span role="status" className={copied ? 'visible fixed bottom-6 max-md:bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-dusk-2 px-4 py-2 text-sm text-starlight shadow-lg ring-1 shadow-night ring-nebula/70' : 'sr-only'}>
+    <span role="status" className={copied ? 'visible fixed bottom-6 max-lg:bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-dusk-2 px-4 py-2 text-sm text-starlight shadow-lg ring-1 shadow-night ring-nebula/70' : 'sr-only'}>
       {copied ? '✓ Cita copiada con el enlace al libro' : ''}
     </span>
     </>

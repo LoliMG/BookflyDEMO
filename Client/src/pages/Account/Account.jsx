@@ -202,7 +202,7 @@ export function Account() {
     <>
       <PageHeader title="Cuenta" />
       <div className="grid gap-8 md:grid-cols-[11rem_1fr]">
-        <nav aria-label="Secciones de la cuenta" className="flex gap-1 overflow-x-auto md:sticky md:top-28 md:flex-col md:self-start">
+        <nav aria-label="Secciones de la cuenta" className="flex gap-1 max-md:hidden md:sticky md:top-28 md:flex-col md:self-start">
           {SECTIONS.map(([id, label]) => (
             <a key={id} href={`#${id}`} className={`shrink-0 rounded-lg px-3 py-2 text-sm font-semibold transition hover:bg-nebula/20 ${id === 'borrar' ? 'text-rose' : 'text-mist hover:text-moon'}`}>{label}</a>
           ))}

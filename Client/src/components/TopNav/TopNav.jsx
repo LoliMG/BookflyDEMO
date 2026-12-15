@@ -92,24 +92,24 @@ export function TopNav() {
           <span title={MOON.name} className="relative size-9 overflow-hidden rounded-full bg-moon shadow-[0_0_24px_rgb(255_215_122/0.6)] transition group-hover:shadow-[0_0_36px_rgb(255_215_122/0.9)]">
             <span aria-hidden="true" className="absolute inset-0 rounded-full bg-night" style={{ translate: `${MOON.shift}px -3px` }} />
           </span>
-          <span className="font-display text-2xl tracking-[0.25em] text-starlight max-sm:sr-only">BOOKFLY</span>
+          <span className="font-display text-2xl tracking-[0.25em] text-starlight max-sm:sr-only lg:max-xl:sr-only">BOOKFLY</span>
         </NavLink>
 
         {inAdmin ? (
-          <p className="text-xs font-semibold tracking-[0.2em] text-rose uppercase">Modo administración</p>
+          <p className="text-xs font-semibold tracking-[0.2em] text-rose uppercase max-sm:sr-only">Modo administración</p>
         ) : (
-          <nav aria-label="Principal" className="-mx-2 flex gap-1 max-md:hidden">{navLinks}</nav>
+          <nav aria-label="Principal" className="-mx-2 flex gap-1 max-lg:hidden">{navLinks}</nav>
         )}
 
         <div className="ml-auto flex items-center gap-4 max-sm:gap-2">
-          {!inAdmin && <div className="max-md:hidden"><NavSearch /></div>}
+          {!inAdmin && <div className="max-lg:hidden"><NavSearch /></div>}
           {!inAdmin && (
-            <div className="md:hidden">
+            <div className="lg:hidden">
               <IconButton icon="search" popoverTarget="search-menu" label="Buscar" className={navIcon} />
-              <div id="search-menu" popover="auto" onClick={closeMenu} className="glass fixed inset-auto top-16 right-3 w-[calc(100vw-1.5rem)] rounded-2xl p-3 shadow-2xl shadow-night"><NavSearch /></div>
+              <div id="search-menu" popover="auto" onClick={closeMenu} className="glass fixed inset-auto top-16 right-3 w-[calc(100vw-1.5rem)] max-w-md rounded-2xl p-3 shadow-2xl shadow-night"><NavSearch /></div>
             </div>
           )}
-          {inAdmin && <NavLink to="/me" className="text-sm text-mist transition hover:text-aurora">Salir del panel</NavLink>}
+          {inAdmin && <NavLink to="/me" className="text-sm whitespace-nowrap text-mist transition hover:text-aurora">Salir del panel</NavLink>}
           {active && (
             <div className="flex items-center gap-1">
               <span className="relative">
@@ -140,10 +140,10 @@ export function TopNav() {
       </div>
     </header>
 
-      {/* Móvil: barra inferior tipo app con lo más usado; lo demás en «Más» (popover nativo, como los avisos).
+      {/* Móvil y tablet: barra inferior tipo app con lo más usado; lo demás en «Más» (popover nativo, como los avisos).
           Va fuera de la cabecera: su backdrop-blur haría que «fixed» se pegara a ella y no a la pantalla. */}
       {!inAdmin && (
-        <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line/60 bg-night/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg md:hidden">
+        <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line/60 bg-night/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg lg:hidden">
           {links.filter((l) => l.icon).map((link) => (
             <NavLink key={link.to} to={link.to} end={link.to === '/' || link.to === '/me'} className={tabColor}>
               <Icon icon={link.icon} />{link.short ?? link.label}

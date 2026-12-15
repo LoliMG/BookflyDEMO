@@ -175,10 +175,6 @@
     animation: glow-spin 3s linear infinite;
   }
 }
-/* Fila que se desliza de lado (menús en el móvil): el borde derecho se desvanece para que se note que hay más */
-@utility scroll-fade {
-  mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
-}
 @utility glass {
   @apply border border-line/70 bg-dusk;
 }

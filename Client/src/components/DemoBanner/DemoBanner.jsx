@@ -27,7 +27,7 @@ export function DemoBanner() {
         ✦ Demo de solo lectura con datos de ejemplo · Entras como Alba, una lectora de ejemplo ·{' '}
         <a href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Ver portfolio</a>
       </p>
-      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 max-md:bottom-20 flex justify-center px-4">
+      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 max-lg:bottom-20 flex justify-center px-4">
         {notice && <p className="glass rounded-full px-5 py-2.5 text-sm text-starlight shadow-2xl shadow-night ring-1 ring-moon/50">🔒 {notice}</p>}
       </div>
     </>

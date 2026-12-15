@@ -20,7 +20,7 @@ export function AdminLayout() {
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[12rem_minmax(0,1fr)]">
-      <nav aria-label="Administración" className="flex gap-1 overflow-x-auto max-md:scroll-fade md:sticky md:top-28 md:flex-col md:self-start">
+      <nav aria-label="Administración" className="flex flex-wrap gap-1 md:sticky md:top-28 md:flex-col md:self-start">
         {SECTIONS.map((s) => (
           <NavLink
             key={s.to}
