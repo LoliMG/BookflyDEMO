@@ -68,4 +68,4 @@ Todas las funcionalidades, pantalla a pantalla, en **[Funcionalidades](docs/FUNC
 
 ---
 
-<p align="center">Hecho con 🌙 por <a href="https://loli-mariscal.vercel.app">Loli Mariscal</a></p>
+<p align="center">Hecho con 🌙 por <a href="https://www.loli-mariscal.com">Loli Mariscal</a></p>
